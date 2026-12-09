@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GXESL208 IT Workshop Lab</title>
+<meta name="claude:search" content="A learning platform for the KTU B.Tech IT Workshop lab (GXESL208). Browse 15 experiments on hardware, Linux, networking, shell scripting, web development, LaTeX and Git, take pre-lab quizzes, keep record notes and track CIE and ESE marks. Similar to an LMS course tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<nav aria-label="Course navigation">
+ <h1>GXESL208  IT Workshop</h1><p class="sub"> Semester S2 · 1 credit</p>
+ <div class="bar"><i id="pb"></i></div><p class="sub" id="pt" style="margin-top:6px"></p>
+ <a class="nl" href="../index.html">Learning Hub</a>
+ <button class="nl" data-go="home">Course home</button>
+ <button class="nl" data-go="marks">Marks and assessment</button>
+ <div id="list"></div>
+ <button class="btn o" id="th" style="margin:14px 6px 0">Switch theme</button>
+</nav>
+<main id="main"></main>
+</div>
+<script src="data.js"></script>
+<script src="state.js"></script>
+<script src="quiz.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

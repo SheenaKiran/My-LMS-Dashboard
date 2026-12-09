@@ -1,450 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Foundations of Computing | CE Aranmula</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Sheena N. Kiran | Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- Top Information Bar -->
-    <div class="top">
-        <span>Dr. Sheena N Kiran</span>
-        <span>B.Tech 2024 Scheme • S2</span>
-    </div>
-
-    <!-- Header -->
-    <header class="head">
-        <div class="brand">
-            <div class="logo">CSE</div>
-
-            <div>
-                <h1>GXEST203 Foundations of Computing
-                From Hardware Essentials to Web Design</h1>
-             
-            </div>
-        </div>
-
-        <span class="code">3 Credits • Theory</span>
-    </header>
-
-    <!-- Navigation -->
-    <nav class="nav">
-        <a href="index.html">Course home</a>
-        <a href="../index.html">Learning Hub</a>
-        <a href="./Syllabus/Syllabus.pdf" target="_self">Syllabus</a>
-        <a href="#modules">Modules</a>
-        <a href="#assessment">Assessment</a>
-        <a href="#practice">Practice</a>
-        <a href="#pyq">PYQs</a>
-        <a href="#resources">Resources</a>
+<div class="app">
+  <aside>
+    <a class="logo" href="#courses" aria-label="Dr. Sheena N. Kiran's Learning Hub home">Dr. Sheena N. Kiran <span>Learning Hub</span></a>
+    <nav aria-label="Main">
+      <button data-view="courses" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span>Learning Hub</button>
+      <button data-view="theory"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/></svg></span>Theory courses<span class="nav-count" id="theoryCount">0</span></button>
+      <button data-view="lab"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.3 8.2A2.5 2.5 0 0 0 6.8 21h10.4a2.5 2.5 0 0 0 2.1-3.8L14 9V3"/><path d="M8 15h8"/></svg></span>Lab courses<span class="nav-count" id="labCount">0</span></button>
+      <button data-view="profile"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>My profile</button>
     </nav>
+    <div class="me" id="sideLearner" hidden><div class="avatar" id="sideAvatar"></div><span id="sideName"></span></div>
+  </aside>
 
-    <!-- Main Content -->
-    <main class="main">
+  <main>
+    <!-- COURSES -->
+    <section id="view-courses">
+      <div class="welcome">
+        <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1 id="hello">Welcome to the Learning Hub</h1>
+        <p class="sub" id="viewIntro">Access your theory and lab courses from one place.</p></div>
+      </div>
 
-        <!-- Hero Section -->
-        <section class="hero">
+      <div class="stats">
+        <div class="stat"><b id="sCount">0</b><span>Total courses</span></div>
+        <div class="stat"><b id="sLabCount">0</b><span>Lab courses</span></div>
+        <div class="stat"><b id="sTheoryCount">0</b><span>Theory courses</span></div>
+      </div>
 
-            <div class="panel">
-                <h2>Course Learning Dashboard</h2>
+      <div class="section-title"><div><p class="eyebrow" id="sectionEyebrow">YOUR CLASSROOM</p><h2 id="sectionTitle">All courses</h2></div>
+        <label class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search courses" aria-label="Search courses"></label>
+      </div>
+      <div id="grid"></div>
+      <div class="empty" id="none" hidden>No course matches your search.</div>
+    </section>
 
-                <p class="muted">
-                    A single place for syllabus, lecture materials, practice,
-                    assignments, previous-year questions and learning resources.
-                </p>
-
-                <div class="quick">
-                    <a class="btn"
-                       href="./Syllabus/Syllabus.pdf"
-                       target="_self">
-                        Open Official Syllabus
-                    </a>
-
-                    <a class="btn alt" href="#modules">
-                        Explore Modules
-                    </a>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="stats">
-
-                    <div class="stat">
-                        <strong>4</strong>
-                        <span>Modules</span>
-                    </div>
-
-                    <div class="stat">
-                        <strong>36</strong>
-                        <span>Contact Hours</span>
-                    </div>
-
-                    <div class="stat">
-                        <strong>40</strong>
-                        <span>CIE Marks</span>
-                    </div>
-
-                    <div class="stat">
-                        <strong>60</strong>
-                        <span>ESE Marks</span>
-                    </div>
-
-                </div>
-            </div>
-
-        </section>
-
-        <!-- Course Objectives -->
-        <section class="panel">
-            <h2>Course Objectives</h2>
-
-            <div class="notice">
-                To introduce the students to the fundamental building blocks of an IT infrastructure including
-                the computing systems, its peripherals, Operating Systems and Networking.
-                To make the learners capable of developing and deploying simple and dynamic websites.
-            </div>
-        </section>
-
-        <!-- Learning Modules Heading -->
-        <div id="modules" class="section">
-            <div>
-                <h2>Learning Modules</h2>
-                <p>Select a module for topic-wise learning materials.</p>
-            </div>
+    <!-- PROFILE -->
+    <section id="view-profile" hidden>
+      <h1>My profile</h1>
+      <p class="sub">Your details are saved in this browser only.</p>
+      <form id="pform">
+        <div class="profile-heading">
+          <div class="avatar avatar-large" id="bigAvatar">?</div>
+          <div><b id="pName">Your profile</b><div class="tag" id="pEmail">Add your details below</div></div>
         </div>
-
-        <!-- Modules -->
-        <div class="mods">
-
-            <!-- Module 1 -->
-            <div class="mod">
-                <span class="tag">MODULE 1 • 9 HOURS</span>
-
-                <h3>Computer Hardware</h3>
-
-                <p>
-                Computer Hardware – CPU, Memory - Memory hierarchy: registers, cache, 
-                RAM, virtual memory, Motherboard - Computer Peripherals - I/O devices, 
-                Storage devices- HDDs, SSDs, optical drives, I/O communication and device 
-                management, Interface cards – Buses – Firmware - Boot process
-                </p>
-
-                <div class="actions">
-                    <a class="btn" href="modules/module1.html">
-                        Open Module
-                    </a>
-
-                    <a class="btn alt" href="ppts/module1/">
-                        Materials
-                    </a>
-                </div>
-            </div>
-
-            <!-- Module 2 -->
-            <div class="mod">
-                <span class="tag">MODULE 2 • 9 HOURS</span>
-
-                <h3>Data Representation & CPU Architecture</h3>
-
-                <p>
-                    Binary representation of data and numbers, Integer Representation, Data 
-                    storage units - bits, bytes, kilobytes, etc., ASCII and Unicode, CPU 
-                    Architecture and Instruction Set: Basic CPU architecture - ALU, registers, 
-                    control unit, Instruction format and assembly language (basics only) 
-                    Fetch and execute cycle and instruction execution.
-                </p>
-
-                <div class="actions">
-                    <a class="btn" href="modules/module2.html">
-                        Open Module
-                    </a>
-
-                    <a class="btn alt" href="ppts/module2/">
-                        Materials
-                    </a>
-                </div>
-            </div>
-
-            <!-- Module 3 -->
-            <div class="mod">
-                <span class="tag">MODULE 3 • 9 HOURS</span>
-
-                <h3>Operating Systems & Communications</h3>
-
-                <p>
-                    Computer System Software - Operating Systems, Basic commands in Linux / 
-                    Windows, Shell scripting (bash). Computer Communications LAN, MAN, 
-                    WAN, Client/Server networks, Peer-to-Peer networks, Topologies. Basics of 
-                    IP addresses, DHCP, NAT, Network Security (Desktop & Perimeter), DNS, 
-                    VPN, Routers, Client-Server, Internet, WWW, Web servers.
-                </p>
-
-                <div class="actions">
-                    <a class="btn" href="modules/module3.html">
-                        Open Module
-                    </a>
-
-                    <a class="btn alt" href="ppts/module3/">
-                        Materials
-                    </a>
-                </div>
-            </div>
-
-            <!-- Module 4 -->
-            <div class="mod">
-                <span class="tag">MODULE 4 • 9 HOURS</span>
-
-                <h3>Web Design</h3>
-
-                <p>
-                   Web Design (Basics of HTML, CSS, and JavaScript)- Understanding the 
-                    web content delivery, Understanding HTML and XHTML Connections, 
-                    Understanding Cascading Style Sheets, Understanding JavaScript
-                </p>
-
-                <div class="actions">
-                    <a class="btn" href="modules/module4.html">
-                        Open Module
-                    </a>
-
-                    <a class="btn alt" href="ppts/module4/">
-                        Materials
-                    </a>
-                </div>
-            </div>
-
+        <label>Full name<input id="fName" autocomplete="name"></label>
+        <label>Email<input id="fEmail" type="email" autocomplete="email"></label>
+        <label>Learning goal<textarea id="fGoal" rows="3"></textarea></label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Save profile</button>
+          <button class="btn ghost" type="button" id="reset">Reset progress</button>
+          <span class="saved" id="saved" role="status"></span>
         </div>
+      </form>
+    </section>
+  </main>
+</div>
 
-        <!-- Assessment and Course Outcomes -->
-        <section id="assessment" class="panel" style="margin-top: 26px">
-
-            <div class="section">
-                <div>
-                    <h2>Assessment & Course Outcomes</h2>
-                    <p>As specified in the uploaded syllabus.</p>
-                </div>
-            </div>
-
-            <!-- Assessment Marks -->
-            <div class="table">
-                <table>
-                    <tr>
-                        <th>Component</th>
-                        <th>Marks</th>
-                    </tr>
-
-                    <tr>
-                        <td>Attendance</td>
-                        <td>5</td>
-                    </tr>
-
-                    <tr>
-                        <td>Assignment / Microproject</td>
-                        <td>15</td>
-                    </tr>
-
-                    <tr>
-                        <td>Internal Examination 1</td>
-                        <td>10</td>
-                    </tr>
-
-                    <tr>
-                        <td>Internal Examination 2</td>
-                        <td>10</td>
-                    </tr>
-
-                    <tr>
-                        <th>CIE</th>
-                        <th>40</th>
-                    </tr>
-
-                    <tr>
-                        <th>ESE</th>
-                        <th>60</th>
-                    </tr>
-                </table>
-            </div>
-
-            <!-- Course Outcomes -->
-            <div class="table" style="margin-top: 14px">
-                <table>
-                    <tr>
-                        <th>CO</th>
-                        <th>Outcome</th>
-                        <th>KL</th>
-                    </tr>
-
-                    <tr>
-                        <td>CO1</td>
-                        <td>
-                            Identify the fundamental components and the
-                            working of an IT environment.
-                        </td>
-                        <td>K2</td>
-                    </tr>
-
-                    <tr>
-                        <td>CO2</td>
-                        <td>
-                            Explain data representations, CPU architectures,
-                            and basic computer functioning.
-                        </td>
-                        <td>K2</td>
-                    </tr>
-
-                    <tr>
-                        <td>CO3</td>
-                        <td>
-                            Explain operating systems, computer network
-                            architecture, and necessary protocols.
-                        </td>
-                        <td>K2</td>
-                    </tr>
-
-                    <tr>
-                        <td>CO4</td>
-                        <td>
-                            Develop simple interactive web pages and
-                            validate inputs.
-                        </td>
-                        <td>K3</td>
-                    </tr>
-                </table>
-            </div>
-
-        </section>
-
-        <!-- Practice Section -->
-        <div id="practice" class="section">
-            <div>
-                <h2>Practice & Activities</h2>
-                <p>Use these areas for continuous learning.</p>
-            </div>
-        </div>
-
-        <div class="grid3">
-
-            <!-- Quizzes -->
-            <div class="card">
-                <h3>📝 Quizzes</h3>
-
-                <p>Module-wise practice and self-assessment.</p>
-
-                <a class="btn" href="quizzes/quiz1.html">
-                    Start Quiz
-                </a>
-            </div>
-
-            <!-- Assignments -->
-            <div class="card">
-                <h3>📌 Assignments</h3>
-
-                <p>Assignment and microproject activities.</p>
-
-                <a class="btn" href="assignments/assignment1.html">
-                    View
-                </a>
-            </div>
-
-            <!-- Previous Questions -->
-            <div class="card">
-                <h3>📄 Sample questions</h3>
-
-                <p>Practice with university-style sample questions.</p>
-
-                <a class="btn" href="">
-                    Open Sample Questions
-                </a>
-            </div>
-
-        </div>
-
-        <!-- Previous-Year Question Papers -->
-        <section id="pyq" class="panel" style="margin-top: 25px">
-
-            <div class="section">
-                <div>
-                    <h2>Previous-Year Question Papers</h2>
-                    <p>Available question papers.</p>
-                </div>
-            </div>
-
-            <div class="grid3">
-                <div class="card">
-                    <h3>April 2026</h3>
-                    <a class="btn" href="question-papers/Apr-2026.pdf">
-                        Open
-                    </a>
-                </div>
-
-                <div class="card">
-                    <h3>January 2026</h3>
-                    <a class="btn" href="question-papers/Jan-2026.pdf">
-                        Open
-                    </a>
-                </div>
-
-                <div class="card">
-                    <h3>May 2025</h3>
-                    <a class="btn" href="question-papers/May-2025.pdf">
-                        Open
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Learning Resources -->
-        <section id="resources" class="panel">
-
-            <div class="section">
-                <div>
-                    <h2>Learning Resources</h2>
-                    <p>Books and online resources from the syllabus.</p>
-                </div>
-            </div>
-
-            <a class="btn" href="resources/useful-links.html">
-                Open Resource Library
-            </a>
-
-            <a class="btn" href="https://www.freecodecamp.org/learn/responsive-web-design-v9/" target="_blank" rel="noopener noreferrer">
-                Responsive Web Design Course
-            </a>
-
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-
-        <div>
-            <strong> Dr. Sheena N. Kiran</strong>
-
-            <p>
-                Head of Department <br> Dept. of Ccomputer Science and Engineering <br> College of Engineering Aranmula
-            </p>
-        </div>
-
-        <div>
-            
-
-            <p>
-               EMail: nsheenakiran@gmail.com<br>
-            Mobile number :9387218529
-            </p>
-        </div>
-
-    </footer>
-
+<script src="courses.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
