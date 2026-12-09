@@ -18,7 +18,7 @@ const COURSES = [
   },
   {
     id: "gxest203", type: "theory", code: "GXEST203",
-    title: "Foundations of Computing: From Hardware Essentials to Web Design",
+    title: "Foundations of Computing From Hardware Essentials to Web Design",
     desc: "Core concepts of computer hardware, software and the web, building up to web design.",
     url: "GXEST203%20Foundations%20of%20Computing%20from%20Hardware%20to%20We%20Design/index.html", color: "#0f5c5a"
   }
